@@ -24,6 +24,8 @@
 
 Python · Node.js · Go · Java (Temurin) · PHP · Ruby · Bun · Rust（含 rustfmt/Clippy/rust-analyzer/LLVM tools） · GCC/G++ · CMake · Docker CLI · Claude Code · uv · Maven · Gradle · Composer · Yarn · pnpm
 
+另含固定版本的 mise（`MISE_DATA_DIR=/opt/mise`），不预装任何工具，仅供 OMA 预构建按环境的 `config.runtimes` 安装其他语言版本。
+
 所有软件包管理器默认使用国内 HTTPS 镜像。pip 和 uv 使用相同的阿里云 PyPI 索引；APT 按架构读取 `versions.env`，amd64 使用阿里云，arm64 使用 TUNA 的 ubuntu-ports。npm、pnpm、Yarn 和 Bun 使用 npmmirror，Cargo 使用 RSProxy，RubyGems 和 Bundler 使用腾讯云 RubyGems。
 
 ## 仓库结构

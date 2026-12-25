@@ -135,6 +135,12 @@ sandbox_verify_pinned_sources() {
   sandbox_reject_literal "$dockerfile" 'https://getcomposer.org/installer'
   sandbox_require_literal "$dockerfile" '"https://github.com/adoptium/temurin25-binaries/releases/download/${JAVA_RELEASE_TAG}/${JAVA_ARCHIVE}"'
   sandbox_require_literal "$dockerfile" '"https://cache.ruby-lang.org/pub/ruby/${RUBY_SERIES}/ruby-${RUBY_VERSION}.tar.xz"'
+  sandbox_require_literal "$dockerfile" '"https://github.com/jdx/mise/releases/download/v${MISE_VERSION}/mise-v${MISE_VERSION}-linux-${MISE_ARCH}"'
+  sandbox_require_literal "$dockerfile" 'echo "${MISE_SHA256}  /tmp/mise" | sha256sum --check --strict'
+  sandbox_require_literal "$dockerfile" 'MISE_DATA_DIR=/opt/mise'
+  sandbox_require_literal "$profile" 'export MISE_DATA_DIR=/opt/mise'
+  sandbox_require_literal "$dockerfile" 'MISE_DISABLE_UPDATE_WARNING=1'
+  sandbox_require_literal "$profile" 'export MISE_DISABLE_UPDATE_WARNING=1'
   sandbox_require_literal "$dockerfile" 'gcc-${GCC_MAJOR}=${GCC_APT_VERSION}'
   sandbox_require_literal "$dockerfile" 'g++-${GCC_MAJOR}=${GCC_APT_VERSION}'
   sandbox_require_literal "$dockerfile" '"${YARN_TARBALL_URL}" -o /tmp/yarn.tgz'
@@ -210,6 +216,8 @@ sandbox_verify_shared_relationships() {
     || sandbox_contract_fail 'GCC package coordinates do not match GCC_VERSION'
   [[ "$ENVD_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] \
     || sandbox_contract_fail 'ENVD_VERSION is invalid'
+  [[ "$MISE_VERSION" =~ ^[0-9]{4}\.[0-9]{1,2}\.[0-9]+$ ]] \
+    || sandbox_contract_fail 'MISE_VERSION is not a mise calendar version'
   [[ "$CODEX_UNIVERSAL_RECIPE_REVISION" =~ ^[0-9a-f]{40}$ ]] \
     || sandbox_contract_fail 'CODEX_UNIVERSAL_RECIPE_REVISION is not a Git commit'
   [[ "$ENVIRONMENT_MANAGER_REVISION" =~ ^[0-9a-f]{40}$ ]] \
@@ -278,7 +286,7 @@ sandbox_verify_arch_relationships() {
   # 校验架构相关的校验和格式。
   local checksum_name
   for checksum_name in ENVD_SHA256 NODE_SHA256 GO_SHA256 JAVA_SHA256 BUN_SHA256 \
-    RUST_SHA256 UV_SHA256 DOCKER_CLI_SHA256 CLAUDE_SHA256 CLAUDE_PATCHED_SHA256; do
+    RUST_SHA256 UV_SHA256 MISE_SHA256 DOCKER_CLI_SHA256 CLAUDE_SHA256 CLAUDE_PATCHED_SHA256; do
     sandbox_verify_sha256_value "$checksum_name" || return 1
   done
 
@@ -293,7 +301,7 @@ sandbox_verify_arch_tokens() {
   local -a tokens=("$@")
 
   for name in UNAME_MACHINE NODE_ARCH GO_ARCH JAVA_ARCH BUN_ASSET RUST_TARGET \
-    UV_TARGET DOCKER_CLI_ARCH CLAUDE_NPM_PACKAGE ENVD_ARCH; do
+    UV_TARGET MISE_ARCH DOCKER_CLI_ARCH CLAUDE_NPM_PACKAGE ENVD_ARCH; do
     value="${!name}"
     matched=no
     for token in "${tokens[@]}"; do

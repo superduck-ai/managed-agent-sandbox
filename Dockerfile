@@ -268,6 +268,9 @@ FROM base AS tool_assets
 ARG UV_VERSION
 ARG UV_TARGET
 ARG UV_SHA256
+ARG MISE_VERSION
+ARG MISE_ARCH
+ARG MISE_SHA256
 ARG MAVEN_VERSION
 ARG MAVEN_SHA512
 ARG GRADLE_VERSION
@@ -284,6 +287,11 @@ RUN curl -fsSL --retry 5 --retry-all-errors --connect-timeout 15 \
     && tar -xzf /tmp/uv.tar.gz -C /tmp \
     && install -Dm0755 "/tmp/uv-${UV_TARGET}/uv" /opt/tools/bin/uv \
     && install -Dm0755 "/tmp/uv-${UV_TARGET}/uvx" /opt/tools/bin/uvx \
+    && curl -fsSL --retry 5 --retry-all-errors --connect-timeout 15 \
+      "https://github.com/jdx/mise/releases/download/v${MISE_VERSION}/mise-v${MISE_VERSION}-linux-${MISE_ARCH}" \
+      -o /tmp/mise \
+    && echo "${MISE_SHA256}  /tmp/mise" | sha256sum --check --strict \
+    && install -Dm0755 /tmp/mise /opt/tools/bin/mise \
     && curl -fsSL --retry 5 --retry-all-errors --connect-timeout 15 \
       "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
       -o /tmp/maven.tar.gz \
@@ -427,6 +435,8 @@ ENV HOME=/home/user \
     GRADLE_HOME=/opt/gradle/current \
     GRADLE_USER_HOME=/home/user/.gradle \
     COMPOSER_HOME=/home/user/.config/composer \
+    MISE_DATA_DIR=/opt/mise \
+    MISE_DISABLE_UPDATE_WARNING=1 \
     PATH=/home/user/.local/share/oma/python/bin:/home/user/.local/bin:/home/user/go/bin:/home/user/.cargo/bin:/home/user/.local/share/gem/bin:/opt/python/current/bin:/opt/node/current/bin:/opt/go/current/bin:/opt/java/current/bin:/opt/php/current/bin:/opt/bun/bin:/opt/rust/current/bin:/opt/ruby/current/bin:/opt/maven/current/bin:/opt/gradle/current/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ### SYSTEM PACKAGES AND FIXED COMPILER ###
