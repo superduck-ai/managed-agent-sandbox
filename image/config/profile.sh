@@ -29,4 +29,6 @@ export MAVEN_ARGS="-s /home/user/.m2/settings.xml"
 export GRADLE_HOME=/opt/gradle/current
 export GRADLE_USER_HOME=/home/user/.gradle
 export COMPOSER_HOME=/home/user/.config/composer
+export MISE_DATA_DIR=/opt/mise
+export MISE_DISABLE_UPDATE_WARNING=1
 export PATH=/home/claude/.npm-global/bin:/home/claude/.local/bin:/home/user/.local/share/oma/python/bin:/home/user/.local/bin:/home/user/go/bin:/home/user/.cargo/bin:/home/user/.local/share/gem/bin:/opt/python/current/bin:/opt/node/current/bin:/opt/go/current/bin:/opt/java/current/bin:/opt/php/current/bin:/opt/bun/bin:/opt/rust/current/bin:/opt/ruby/current/bin:/opt/maven/current/bin:/opt/gradle/current/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

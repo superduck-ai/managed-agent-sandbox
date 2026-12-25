@@ -350,7 +350,7 @@ fi
 
 printf '\n# 按架构的校验和互不相同\n'
 for name in NODE_SHA256 GO_SHA256 JAVA_SHA256 BUN_SHA256 RUST_SHA256 UV_SHA256 \
-  DOCKER_CLI_SHA256 CLAUDE_SHA256 CLAUDE_PATCHED_SHA256 ENVD_SHA256; do
+  MISE_SHA256 DOCKER_CLI_SHA256 CLAUDE_SHA256 CLAUDE_PATCHED_SHA256 ENVD_SHA256; do
   amd64_value="$(eval "printf '%s' \"\${${name}_AMD64}\"")"
   arm64_value="$(eval "printf '%s' \"\${${name}_ARM64}\"")"
   if [[ "$amd64_value" == "$arm64_value" ]]; then

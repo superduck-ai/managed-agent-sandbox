@@ -363,6 +363,11 @@ assert_output_contains "Python ${PYTHON_VERSION}" python --version
 assert_output_contains 'pip ' python -m pip --version
 python -c 'import bz2, ctypes, lzma, sqlite3, ssl; assert ssl.OPENSSL_VERSION; assert sqlite3.connect(":memory:").execute("select 1").fetchone() == (1,)'
 assert_output_contains "uv ${UV_VERSION}" uv --version
+assert_output_contains "${MISE_VERSION}" mise --version
+[[ "$MISE_DATA_DIR" == /opt/mise ]] || fail "MISE_DATA_DIR must be /opt/mise: ${MISE_DATA_DIR:-<unset>}"
+mise_installed="$(mise ls --installed --no-header)" || fail "mise ls failed"
+[[ -z "$mise_installed" ]] || fail "mise must not preinstall any tool: $mise_installed"
+unset mise_installed
 assert_output_contains "v${NODE_VERSION}" node --version
 assert_output_contains "${YARN_VERSION}" yarn --version
 assert_output_contains "${PNPM_VERSION}" pnpm --version
@@ -472,7 +477,6 @@ assert_absent erl
 assert_absent erlc
 assert_absent elixir
 assert_absent iex
-assert_absent mise
 assert_absent pyenv
 assert_absent nvm
 assert_absent rustup
